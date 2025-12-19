@@ -7,26 +7,31 @@
     {% seo %}
 </head>
 <body>
-<h1 id="path"></h1>
 
 {{ content }}
 
-powered by ghpages-mini-fileserver © Anya Lin
-<br>
-based on ghpages-fileserver © Karlheinzniebuhr
+<p>
+  <b>Read the instruction manual <a href="https://github.com/fantastic-packages/packages/tree/gh-pages#readme" target="_blank">HERE</a></b><br>
+  powered by <a href="https://github.com/muink/ghpages-mini-fileserver" target="_blank">ghpages-mini-fileserver</a> © Anya Lin<br>
+  based on <a href="https://github.com/Karlheinzniebuhr/ghpages-fileserver" target="_blank">ghpages-fileserver</a> © Karlheinzniebuhr
+</p>
 </body>
 
 <script>
 var path = window.location.pathname;
-var href= [ "<a href='/'><em>(root)</em></a> /" ];
+var href = [ "<a href='/'><em>(root)</em></a> /" ];
 var papart = path.trim().split("/");
 var count = papart.length -2;
 
 if (count > 0) {
   let regex = '';
   for (var i = 1; i <= count; i++) {
-    regex = new RegExp('.*/' + papart[i] + '/');
-    href[i] = "<a href='" + path.match(regex) + "'>" + decodeURI(papart[i]) + "</a> /";
+    regex = new RegExp('^/' + '([^/]+/){' + i + '}');
+    if (i > 1) {
+      href[i] = "<a href='" + path.match(regex)[0] + "'>" + decodeURI(papart[i]) + "</a> /";
+    } else {
+      href[i] = "<a href='" + path.match(regex)[0] + "'>~</a> /";
+    }
   }
 }
 
