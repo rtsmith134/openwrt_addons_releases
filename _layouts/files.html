@@ -4,10 +4,12 @@ layout: base
 
 {{ content }}
 
+<h1 id="path"></h1>
 <table style="width:100%">
   <tr>
     <th>Name</th>
     <th>Date</th>
+    <th>Size</th>
   </tr>
 
 <!-- ref: <github.com/bryango/resources> start -->
@@ -31,7 +33,8 @@ layout: base
 
   <tr>
     <td><a class="post-link" href="{{ target }}">{{ target | remove_first: folder }}</a></td>
-    <td>{{ res.modified_time | date: "%a %b %e %T %Y" }}</td>
+    <td>{{ res.modified_time | date: "%FT%T%z" }}</td>
+    <td>{{ res.path | escape | prepend: '.' | file_size | string_of_size }}</td>
   </tr>
 
 {% endfor %}
@@ -55,13 +58,15 @@ layout: base
     {%- assign folder = folder_new -%}
     <tr>
       <td><a class="post-link" href="{{ folder | append: '/' }}" >{{ folder | append: '/' }}</a></td>
+      <td>{{ res.modified_time | date: "%FT%T%z" }}</td>
       <td></td>
     </tr>
   {%- endif -%}
 <!-- 
   <tr>
     <td><a class="post-link" href="{{ target }}">{{ target | remove_first: folder | remove_first: '/' }}</a></td>
-    <td>{{ res.modified_time | date: "%a %b %e %T %Y" }}</td>
+    <td>{{ res.modified_time | date: "%FT%T%z" }}</td>
+    <td>{{ res.path | escape | prepend: '.' | file_size | string_of_size }}</td>
   </tr>
  -->
 {% endfor %}
